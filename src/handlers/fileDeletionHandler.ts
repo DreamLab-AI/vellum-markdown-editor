@@ -61,7 +61,7 @@ async function extractLocalAssets(content: string, mdUri: vscode.Uri): Promise<v
   const workspaceFolders = vscode.workspace.workspaceFolders;
   const rootUri = workspaceFolders ? workspaceFolders[0].uri : undefined;
 
-  const config = vscode.workspace.getConfiguration('markdownLive');
+  const config = vscode.workspace.getConfiguration('vellum');
   const imagePublicPath = config.get<string>('imagePublicPath', '');
 
   for (const rawPath of paths) {

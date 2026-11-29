@@ -1,5 +1,10 @@
 # Desktop feature check — 2026-11-14
 
+> **Names in these reports.** Reports dated before 29 November 2026 use the identifiers of
+> the time: commands titled *Markdown Live: …* with IDs `markdown-live.*`, and settings
+> `markdownLive.*`. Since 0.6.0 they are *Vellum: …* and `vellum.*`. The reports are left as
+> written. Nothing has been re-run in an installed VS Code under the new names.
+
 ## Environment and isolation
 
 - Source: Vellum 0.4.0, built from this checkout.

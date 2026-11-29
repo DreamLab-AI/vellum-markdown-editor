@@ -5,8 +5,9 @@ notes folder edited with Vellum. `CLAUDE.md` imports this file.
 
 Vellum is a VS Code **web extension**: a live WYSIWYG Markdown editor (Milkdown/ProseMirror,
 with a CodeMirror source view), with Obsidian-style `[[wikilinks]]`, a Backlinks panel and link
-updates on rename. It is a GPL-3.0 fork of thinh-vu's Markdown Live Editor. Command and setting
-IDs keep upstream's `markdown-live.*` / `markdownLive.*` names on purpose.
+updates on rename. It is a GPL-3.0 fork of thinh-vu's Markdown Live Editor. Commands, settings, the
+editor and the views are all named `vellum.*` (upstream's `markdown-live.*` / `markdownLive.*`
+names were dropped in 0.6.0, with no aliases).
 
 ## Using Vellum's features as an agent
 
@@ -21,7 +22,7 @@ The extension cannot call you. A person triggers these, and the result arrives i
   back to Markdown source lines. Read those lines from the file. The rendered text can differ
   (wikilinks, tables, front matter). In rendered view, a selection inside one of two identical
   lines can map to the nearer one.
-- With `markdownLive.claudeDelivery: selection`, the note opens in a text editor with the
+- With `vellum.claudeDelivery: selection`, the note opens in a text editor with the
   lines selected, and Claude Code attaches the file and selection itself.
 - The **link-context block** (`Note: @x.md` / `Linked from (n):` / `Links to (n):` /
   `Links to notes that do not exist yet (n):`) comes from the Backlinks panel button. It lists
@@ -104,7 +105,7 @@ is in `package.json`. Run it directly from `node_modules/.bin` if needed.
 
 ```sh
 npm ci --ignore-scripts   # install scripts are not needed
-npm run test:unit         # esbuild bundles test/unit/*.test.ts, then node --test (79 tests)
+npm run test:unit         # esbuild bundles test/unit/*.test.ts, then node --test (94 tests)
 npm run package           # verify pins, bundle webview and extension into dist/
 npx @vscode/vsce package  # .vsix
 ```
@@ -133,7 +134,10 @@ does not run lint or `tsc`.
   by the ID the extension sent, never a path or URI; keep new requests in `graph/messages.ts`.
 - **Packaging:** `.vscodeignore` keeps sources, tests, docs and `out/` out of the VSIX. Check it
   when adding top-level files.
-- **Do not rename** `markdown-live.*` commands or `markdownLive.*` settings.
+- **IDs are `vellum.*`** for commands, settings, the custom editor (`vellum.editor`) and the
+  views. Do not rename them again without a release note, and do not reintroduce the old
+  `markdown-live.*` / `markdownLive.*` names. Every command has the category `Vellum`, so the
+  Command Palette finds all of them under that word.
 - Record user-visible changes in `CHANGELOG.md` (under `Unreleased`) and in the README. The docs
   are plain and specific, and say what was not verified.
 - Commit subjects are plain imperative sentences without prefixes (for example "Add wikilinks, a

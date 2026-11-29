@@ -5,6 +5,9 @@ table. Decision: [ADR-VEL-001](../adr/ADR-VEL-001-shared-graph-and-rust-wasm.md)
 
 ## Status, 14 November 2026 (after implementation)
 
+Identifiers below are those of the time. Since Vellum 0.6.0, `markdown-live.*` commands and
+`markdownLive.*` settings are `vellum.*`.
+
 The first slice is built. Read this table first; the sections below are the original
 handoff, kept for the reasoning and for the work that remains. Where the two disagree,
 this table and the [ADR amendment](../adr/ADR-VEL-001-shared-graph-and-rust-wasm.md#amendment-14-november-2026)

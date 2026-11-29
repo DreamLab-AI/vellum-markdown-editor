@@ -11,7 +11,7 @@ const MARKDOWN: vscode.DocumentSelector = [{ language: 'markdown' }];
 
 /** Open a note in the live editor. */
 export async function openNote(uri: vscode.Uri): Promise<void> {
-  await vscode.commands.executeCommand('vscode.openWith', uri, 'markdownLive.editor');
+  await vscode.commands.executeCommand('vscode.openWith', uri, 'vellum.editor');
 }
 
 /**
@@ -36,7 +36,7 @@ export async function followWikilink(
     return;
   }
   const configured = vscode.workspace
-    .getConfiguration('markdownLive')
+    .getConfiguration('vellum')
     .get<string>('defaultNoteDirectory', '')
     .split(/[\\/]/)
     .filter((s) => s && s !== '.' && s !== '..');
@@ -89,15 +89,15 @@ export function registerLinks(context: vscode.ExtensionContext): LinkIndex {
     view,
     vscode.window.tabGroups.onDidChangeTabs(track),
     vscode.commands.registerCommand(
-      'markdown-live.openNote',
+      'vellum.openNote',
       (uri?: vscode.Uri) => uri && openNote(uri),
     ),
-    vscode.commands.registerCommand('markdown-live.refreshBacklinks', () => backlinks.refresh()),
-    vscode.commands.registerCommand('markdown-live.linkMention', (node: unknown) =>
+    vscode.commands.registerCommand('vellum.refreshBacklinks', () => backlinks.refresh()),
+    vscode.commands.registerCommand('vellum.linkMention', (node: unknown) =>
       linkMention(index, node, target),
     ),
     vscode.commands.registerCommand(
-      'markdown-live.openMentionInText',
+      'vellum.openMentionInText',
       async (node: { uri?: vscode.Uri; line?: number; start?: number; end?: number }) => {
         if (!node?.uri || typeof node.line !== 'number') return;
         const range = new vscode.Range(node.line, node.start ?? 0, node.line, node.end ?? 0);
@@ -109,7 +109,7 @@ export function registerLinks(context: vscode.ExtensionContext): LinkIndex {
     // is handed to VS Code to apply with the rename, so one undo reverts both.
     vscode.workspace.onWillRenameFiles((e) => {
       if (
-        !vscode.workspace.getConfiguration('markdownLive').get<boolean>('updateLinksOnRename', true)
+        !vscode.workspace.getConfiguration('vellum').get<boolean>('updateLinksOnRename', true)
       )
         return;
       e.waitUntil(
@@ -132,7 +132,7 @@ export function registerLinks(context: vscode.ExtensionContext): LinkIndex {
             const link = new vscode.DocumentLink(
               new vscode.Range(lineNo, m.index, lineNo, m.index + m[0].length),
               vscode.Uri.parse(
-                `command:markdown-live.followWikilink?${encodeURIComponent(JSON.stringify([doc.uri.toString(), parts.target]))}`,
+                `command:vellum.followWikilink?${encodeURIComponent(JSON.stringify([doc.uri.toString(), parts.target]))}`,
               ),
             );
             link.tooltip = index.resolveTarget(doc.uri, parts.target) ? 'Open note' : 'Create note';
@@ -143,7 +143,7 @@ export function registerLinks(context: vscode.ExtensionContext): LinkIndex {
       },
     }),
     vscode.commands.registerCommand(
-      'markdown-live.followWikilink',
+      'vellum.followWikilink',
       (source: string, wikiTarget: string) => {
         if (typeof source !== 'string' || typeof wikiTarget !== 'string') return;
         const uri = vscode.Uri.parse(source);

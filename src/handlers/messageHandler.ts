@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { MarkdownLiveProvider } from '../editorProvider';
+import { VellumEditorProvider } from '../editorProvider';
 import { BookmarkManager } from '../bookmarkManager';
 import { inlineScript, safeImageExt } from '../security';
 import { followWikilink } from '../links/register';
@@ -31,7 +31,7 @@ export async function handleWebviewMessage(
   e: any,
   document: vscode.TextDocument,
   webviewPanel: vscode.WebviewPanel,
-  provider: MarkdownLiveProvider,
+  provider: VellumEditorProvider,
 ) {
   switch (e.type) {
     case 'openInTextEditor': {
@@ -53,7 +53,13 @@ export async function handleWebviewMessage(
           // Not a decodable path: uriToOpen stays unset and nothing is opened.
         }
       } else if (e.value) {
-        const href = decodeURIComponent(e.value);
+        let href = e.value;
+        try {
+          href = decodeURIComponent(e.value);
+        } catch {
+          // A bare '%' or a truncated percent escape is not decodable; keep
+          // the raw target so the link is still resolved by its literal name.
+        }
         if (
           href.startsWith('http://') ||
           href.startsWith('https://') ||
@@ -90,12 +96,12 @@ export async function handleWebviewMessage(
     case 'webviewReady':
       provider.isUpdatingFromWebview = false;
       webviewPanel.webview.postMessage({ type: 'update', text: document.getText() });
-      void MarkdownLiveProvider.linkIndex
+      void VellumEditorProvider.linkIndex
         ?.whenReady()
-        .then(() => MarkdownLiveProvider.postLinkState(webviewPanel));
+        .then(() => VellumEditorProvider.postLinkState(webviewPanel));
       break;
     case 'openWikilink': {
-      const index = MarkdownLiveProvider.linkIndex;
+      const index = VellumEditorProvider.linkIndex;
       if (index && typeof e.target === 'string')
         await followWikilink(index, document.uri, e.target);
       break;
@@ -118,7 +124,7 @@ export async function handleWebviewMessage(
         if (note !== undefined) {
           // If user didn't cancel
           const id = await BookmarkManager.addBookmark(document.uri.toString(), e.text, note);
-          vscode.commands.executeCommand('markdown-live.refreshSidebar');
+          vscode.commands.executeCommand('vellum.refreshSidebar');
           webviewPanel.webview.postMessage({ type: 'bookmarkAdded', id });
         }
       }
@@ -141,7 +147,7 @@ export async function handleWebviewMessage(
       // `[[` in the editor: pick a note, or type a new name to link a note
       // that does not exist yet. Notes become wikilinks; other files keep
       // a standard Markdown link.
-      const index = MarkdownLiveProvider.linkIndex;
+      const index = VellumEditorProvider.linkIndex;
       await index?.whenReady();
       type Pick = vscode.QuickPickItem & { uri?: vscode.Uri; create?: string };
       const notes: Pick[] = (index?.notes(document.uri) ?? [])
@@ -230,7 +236,7 @@ export async function handleWebviewMessage(
           const rootUri = workspaceFolder.uri;
 
           // Read custom image directory from config
-          const config = vscode.workspace.getConfiguration('markdownLive');
+          const config = vscode.workspace.getConfiguration('vellum');
           const imageDirSetting = config.get<string>('imageDirectory', 'assets/images');
           const imageDirParts = imageDirSetting.split('/').filter((p) => p.length > 0);
 
@@ -242,7 +248,7 @@ export async function handleWebviewMessage(
           }
 
           if (!e.data) {
-            const config = vscode.workspace.getConfiguration('markdownLive');
+            const config = vscode.workspace.getConfiguration('vellum');
             const lang = config.get<string>('language', 'en');
             const msg =
               lang === 'vi'
@@ -277,14 +283,14 @@ export async function handleWebviewMessage(
             pastePos: e.pastePos,
           });
         } catch (err: any) {
-          const config = vscode.workspace.getConfiguration('markdownLive');
+          const config = vscode.workspace.getConfiguration('vellum');
           const lang = config.get<string>('language', 'en');
           const msgPrefix = lang === 'vi' ? 'Lỗi lưu ảnh: ' : 'Error saving image: ';
           vscode.window.showErrorMessage(`${msgPrefix}${err.message}`);
           console.error(err);
         }
       } else {
-        const config = vscode.workspace.getConfiguration('markdownLive');
+        const config = vscode.workspace.getConfiguration('vellum');
         const lang = config.get<string>('language', 'en');
         const msg =
           lang === 'vi'
@@ -319,7 +325,7 @@ export async function handleWebviewMessage(
       if (!e.src) break;
 
       if (e.src.startsWith('data:image/')) {
-        const config = vscode.workspace.getConfiguration('markdownLive');
+        const config = vscode.workspace.getConfiguration('vellum');
         const lang = config.get<string>('language', 'en');
         const msg =
           lang === 'vi'
@@ -334,7 +340,7 @@ export async function handleWebviewMessage(
       const rootUri = workspaceFolder ? workspaceFolder.uri : undefined;
 
       // Support mapping public path prefix if needed when resolving physical file
-      const config = vscode.workspace.getConfiguration('markdownLive');
+      const config = vscode.workspace.getConfiguration('vellum');
       const imagePublicPath = config.get<string>('imagePublicPath', '');
       const lang = config.get<string>('language', 'en');
 
@@ -476,7 +482,7 @@ export async function handleWebviewMessage(
     }
     case 'exportPdf': {
       try {
-        const config = vscode.workspace.getConfiguration('markdownLive');
+        const config = vscode.workspace.getConfiguration('vellum');
         const docText = document.getText();
 
         // 1. Parse YAML frontmatter
@@ -662,7 +668,7 @@ export async function handleWebviewMessage(
       if (!e.src) break;
 
       if (e.src.startsWith('data:image/')) {
-        const config = vscode.workspace.getConfiguration('markdownLive');
+        const config = vscode.workspace.getConfiguration('vellum');
         const lang = config.get<string>('language', 'en');
         const msg =
           lang === 'vi'
@@ -675,7 +681,7 @@ export async function handleWebviewMessage(
       let fileUri: vscode.Uri;
       const workspaceFolders = vscode.workspace.workspaceFolders;
       const rootUri = workspaceFolders ? workspaceFolders[0].uri : undefined;
-      const config = vscode.workspace.getConfiguration('markdownLive');
+      const config = vscode.workspace.getConfiguration('vellum');
       const imagePublicPath = config.get<string>('imagePublicPath', '');
 
       if (e.src.startsWith('/')) {

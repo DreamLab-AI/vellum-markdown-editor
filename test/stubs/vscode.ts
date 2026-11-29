@@ -38,7 +38,7 @@ export const ThemeIcon = { File: 'file' } as const;
 
 // ── What the graph panel needs: tabs, a webview panel, commands, settings ──
 export class TabInputText { constructor(public readonly uri: Uri) {} }
-export class TabInputCustom { constructor(public readonly uri: Uri, public readonly viewType = 'markdownLive.editor') {} }
+export class TabInputCustom { constructor(public readonly uri: Uri, public readonly viewType = 'vellum.editor') {} }
 export const ViewColumn = { One: 1, Two: 2, Beside: -2 } as const;
 /** Test controls: the tab in focus, what the panel posted, what it executed. */
 export const stage = {

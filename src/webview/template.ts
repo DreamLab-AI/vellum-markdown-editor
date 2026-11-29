@@ -13,7 +13,7 @@ export function getHtmlForWebview(
     vscode.Uri.joinPath(context.extensionUri, 'dist', 'webview.css'),
   );
 
-  const config = vscode.workspace.getConfiguration('markdownLive');
+  const config = vscode.workspace.getConfiguration('vellum');
   const fontFamilySetting = config.get<string>('fontFamily', 'sans-serif');
   const imagePublicPath = config.get<string>('imagePublicPath', '');
   const enableSlashCommand = config.get<boolean>('enableSlashCommand', true);
@@ -28,7 +28,7 @@ export function getHtmlForWebview(
   const baseUri = webview.asWebviewUri(docDir).toString() + '/';
 
   const configLang = vscode.workspace
-    .getConfiguration('markdownLive')
+    .getConfiguration('vellum')
     .get<string>('language', 'en');
   const propertiesLabel = configLang === 'vi' ? 'Thuộc tính của ghi chú' : 'Properties';
 
@@ -50,7 +50,7 @@ export function getHtmlForWebview(
                 <meta name="workspace-root" content="${escapeHtml(workspaceRootUriStr)}">
                 <meta name="enable-slash-command" content="${enableSlashCommand}">
                 <meta name="config-lang" content="${escapeHtml(configLang)}">
-                <title>Markdown Live Editor</title>
+                <title>Vellum</title>
                 <link href="${styleUri}" rel="stylesheet" />
                 <style>
                     body {

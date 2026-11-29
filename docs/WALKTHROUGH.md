@@ -20,17 +20,17 @@ The copy includes `Project.md`, `Review.md`, and `templates/Meeting.md`. Its wor
 settings enable the template folder and choose clipboard delivery for AI commands.
 Use a fresh destination when repeating the walkthrough: the steps create and rename files.
 
-Vellum and the upstream Obsidian-style Markdown Live Editor share command and editor
-identifiers. Disable the upstream extension in this workspace before testing Vellum.
+Both Vellum and the upstream Obsidian-style Markdown Live Editor register a default editor
+for `.md` files. Disable the upstream extension in this workspace before testing Vellum.
 When replacing an older Vellum VSIX, install with `--force` and run **Developer: Reload
 Window**. In Extensions, check that **Vellum Markdown Editor**, publisher `dreamlab-ai`,
 has the version you intend to test.
 
 ## 1. Open, edit, and save
 
-1. Open `Project.md`. If it opens as plain text, run **Open in Markdown Live Editor**
+1. Open `Project.md`. If it opens as plain text, run **Vellum: Open in Vellum**
    from the Command Palette, or use the file's Explorer context menu.
-2. Open the Markdown Live activity-bar view, or run **Markdown Live: Focus on Notes View**.
+2. Open the Vellum activity-bar view, or run **Vellum: Focus on Notes View**.
 3. If Notes stays on “Loading notes…” after reopening the sidebar, click its
    **Refresh Notes** button. Check the rendered heading, bold text, task list, table,
    flowchart, and inline maths.
@@ -59,7 +59,7 @@ normal text editor; use it when another extension needs an active text editor.
 In the rendered `Project.md`, click **Review** in “Connected notes”: it opens the
 existing note. Return to `Project.md` and click the dashed **Next steps** link.
 Vellum creates `Next steps.md` beside the source note and opens it. A configured
-`markdownLive.defaultNoteDirectory` changes where missing notes are created.
+`vellum.defaultNoteDirectory` changes where missing notes are created.
 
 To insert a link, type `[[` in the live editor or use **Insert Wikilink** in the toolbar.
 Choose an existing note, or enter a new name. Choosing a new name inserts a link;
@@ -92,15 +92,15 @@ source line in the normal VS Code editor.
 
 ![Review source after the Explorer rename, with wikilinks and a Markdown link pointing to Roadmap.](images/05-rename-links.png)
 
-This depends on `markdownLive.updateLinksOnRename` (enabled by default). Use the
+This depends on `vellum.updateLinksOnRename` (enabled by default). Use the
 VS Code Explorer for this flow: a rename outside VS Code does not emit its
 `onWillRenameFiles` event.
 
 ## 6. Create a note from a template
 
-The demo configures `markdownLive.templateFolder` as `templates`.
+The demo configures `vellum.templateFolder` as `templates`.
 
-1. Run **New Note from Template**.
+1. Run **Vellum: New Note from Template**.
 2. Select `Meeting.md`.
 3. Enter `Weekly review` as the new note's name.
 4. Confirm `Weekly review.md` opens with Agenda, Actions, and a task list.
@@ -108,7 +108,7 @@ The demo configures `markdownLive.templateFolder` as `templates`.
 ![VS Code template picker listing Meeting.md.](images/04-template-picker.png)
 
 **New Note** also offers an empty note or a template when a template folder is set.
-**Markdown Live: Insert Template** inserts a template into the current note instead.
+**Vellum: Insert Template** inserts a template into the current note instead.
 New-note templates replace `{{title}}`; insertion templates support
 `<% tp.file.title %>` and `<% tp.date.now("YYYY-MM-DD") %>`.
 
@@ -128,16 +128,16 @@ image clipboard transfer still needs a separate check on your platform.
 ## 8. Give an assistant the right file and lines
 
 Select the opening paragraph in `Roadmap.md` and run
-**Markdown Live: Copy @-Reference to Selection**. In this demo the clipboard contains
-`@Roadmap.md#7`. **Markdown Live: Reveal Selection in Text Editor** opens the same file
+**Vellum: Copy @-Reference to Selection**. In this demo the clipboard contains
+`@Roadmap.md#7`. **Vellum: Reveal Selection in Text Editor** opens the same file
 beside Vellum with source line 7 selected.
 
 ![The selected rendered paragraph beside VS Code's text editor with its matching source line selected.](images/06-reveal-selection.png)
 
-With the demo's `markdownLive.aiTarget: "clipboard"`, **Send Selection to AI Assistant**
+With the demo's `vellum.aiTarget: "clipboard"`, **Send Selection to AI Assistant**
 copies a reference and the selected text. Paste that into your assistant yourself.
 
-**Markdown Live: Copy Note and Its Links as AI Context** also copies incoming and
+**Vellum: Copy Note and Its Links as AI Context** also copies incoming and
 outgoing references. After linking the mention and renaming the demo, its incoming
 list includes `@Review.md#3`, `@Review.md#5`, and `@Review.md#7`.
 
@@ -166,7 +166,7 @@ SHA-256 stayed unchanged after reload.
 
 ## Open the Note Graph (0.4.1)
 
-Open a Markdown note, then run **Markdown Live: Show Note Graph** from the Command
+Open a Markdown note, then run **Vellum: Show Note Graph** from the Command
 Palette. The graph opens beside the editor, one link away from the current note.
 Use *Links away* to widen the neighbourhood and *Fit* to bring the graph into view.
 To give it more space, focus the graph and run **View: Toggle Maximize Editor Group**.

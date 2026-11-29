@@ -10,7 +10,7 @@ import { escapeHtml, newNonce } from '../security';
 import { GraphPayload, parseGraphRequest } from './messages';
 
 export class GraphPanel implements vscode.Disposable {
-  public static readonly viewType = 'markdownLive.graph';
+  public static readonly viewType = 'vellum.graph';
   private static current: GraphPanel | undefined;
 
   /** Open the graph beside the editor, or bring the open one forward. Focus stays in the editor. */
@@ -43,7 +43,7 @@ export class GraphPanel implements vscode.Disposable {
   ) {
     const dist = vscode.Uri.joinPath(extensionUri, 'dist');
     this.bounds = graphBounds({
-      depth: vscode.workspace.getConfiguration('markdownLive').get<number>('graph.depth'),
+      depth: vscode.workspace.getConfiguration('vellum').get<number>('graph.depth'),
     });
     this.capture();
     this.panel = vscode.window.createWebviewPanel(
@@ -158,7 +158,7 @@ export class GraphPanel implements vscode.Disposable {
         if (request.generation !== this.generation) return;
         const uri = this.uris.get(request.id);
         if (!uri) return;
-        void vscode.commands.executeCommand('vscode.openWith', uri, 'markdownLive.editor', {
+        void vscode.commands.executeCommand('vscode.openWith', uri, 'vellum.editor', {
           viewColumn: this.noteColumn ?? vscode.ViewColumn.One,
           preserveFocus: false,
         });

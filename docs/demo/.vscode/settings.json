@@ -1,4 +1,4 @@
 {
-  "markdownLive.templateFolder": "templates",
-  "markdownLive.aiTarget": "clipboard"
+  "vellum.templateFolder": "templates",
+  "vellum.aiTarget": "clipboard"
 }

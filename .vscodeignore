@@ -30,3 +30,4 @@ dream.config.json
 .dream-standby
 .claude-flow/**
 .npmrc
+assets/icon.svg

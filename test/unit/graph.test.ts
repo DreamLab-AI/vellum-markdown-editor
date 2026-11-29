@@ -194,7 +194,7 @@ test('graph panel: opens only a note in the graph on screen, in the note\'s colu
   const generation = lastGraph().generation;
   panel.receive({ type: 'open', generation, id: 'Plan.md' });
   assert.deepEqual(stage.executed.map((a) => [a[0], String(a[1]), a[2], a[3]]), [
-    ['vscode.openWith', 'file:///ws/Plan.md', 'markdownLive.editor', { viewColumn: 1, preserveFocus: false }],
+    ['vscode.openWith', 'file:///ws/Plan.md', 'vellum.editor', { viewColumn: 1, preserveFocus: false }],
   ]);
   stage.executed = [];
   panel.receive({ type: 'open', generation, id: '/?missing note' });          // not a file

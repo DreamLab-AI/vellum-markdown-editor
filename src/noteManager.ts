@@ -5,7 +5,7 @@ export class NoteManager {
    * Prompts user for a note name and creates a new blank note in the default directory.
    */
   public static async createNewNote() {
-    const config = vscode.workspace.getConfiguration('markdownLive');
+    const config = vscode.workspace.getConfiguration('vellum');
     const templateFolderStr = config.get<string>('templateFolder', '');
 
     if (templateFolderStr) {
@@ -39,7 +39,7 @@ export class NoteManager {
    * Shows a quick pick of templates, prompts for a note name, and creates the note from the template.
    */
   public static async createNewNoteFromTemplate() {
-    const config = vscode.workspace.getConfiguration('markdownLive');
+    const config = vscode.workspace.getConfiguration('vellum');
     const templateFolderStr = config.get<string>('templateFolder', '');
     const workspaceFolders = vscode.workspace.workspaceFolders;
 
@@ -50,7 +50,7 @@ export class NoteManager {
 
     if (!templateFolderStr) {
       vscode.window.showErrorMessage(
-        'Template folder is not configured. Please set `markdownLive.templateFolder` in settings.',
+        'Template folder is not configured. Please set `vellum.templateFolder` in settings.',
       );
       return;
     }
@@ -106,7 +106,7 @@ export class NoteManager {
    * Helper to write the file to the default directory and open it.
    */
   private static async createFile(noteName: string, content: string) {
-    const config = vscode.workspace.getConfiguration('markdownLive');
+    const config = vscode.workspace.getConfiguration('vellum');
     const defaultDirStr = config.get<string>('defaultNoteDirectory', '');
     const workspaceFolders = vscode.workspace.workspaceFolders;
 
@@ -150,6 +150,6 @@ export class NoteManager {
     await vscode.workspace.fs.writeFile(fileUri, writeData);
 
     // Open file
-    await vscode.commands.executeCommand('vscode.openWith', fileUri, 'markdownLive.editor');
+    await vscode.commands.executeCommand('vscode.openWith', fileUri, 'vellum.editor');
   }
 }

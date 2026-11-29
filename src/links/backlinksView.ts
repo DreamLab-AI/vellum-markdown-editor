@@ -63,7 +63,7 @@ function group(
 }
 
 export class BacklinksProvider implements vscode.TreeDataProvider<Node>, vscode.Disposable {
-  public static readonly viewId = 'markdownLive.backlinks';
+  public static readonly viewId = 'vellum.backlinks';
 
   private readonly changed = new vscode.EventEmitter<void>();
   public readonly onDidChangeTreeData = this.changed.event;
@@ -125,7 +125,7 @@ export class BacklinksProvider implements vscode.TreeDataProvider<Node>, vscode.
       const dir = node.path.includes('/') ? node.path.slice(0, node.path.lastIndexOf('/')) : '';
       item.description = `${dir}${dir ? ' · ' : ''}${node.mentions.length}`;
       item.command = {
-        command: 'markdown-live.openNote',
+        command: 'vellum.openNote',
         title: 'Open note',
         arguments: [node.uri],
       };
@@ -139,7 +139,7 @@ export class BacklinksProvider implements vscode.TreeDataProvider<Node>, vscode.
       highlights: [[Math.max(0, node.start - lead), Math.max(0, node.end - lead)]],
     });
     item.tooltip = `Line ${node.line + 1}`;
-    item.command = { command: 'markdown-live.openNote', title: 'Open note', arguments: [node.uri] };
+    item.command = { command: 'vellum.openNote', title: 'Open note', arguments: [node.uri] };
     item.contextValue = node.group === 'unlinked' ? 'unlinked-mention' : 'linked-mention';
     return item;
   }

@@ -1,10 +1,10 @@
 import { getHtmlForWebview } from './webview/template';
 import { handleWebviewMessage } from './handlers/messageHandler';
 import * as vscode from 'vscode';
-import { newNonce } from './security';
+import { escapeHtml, newNonce } from './security';
 import type { LinkIndex } from './links/linkIndex';
 
-export class MarkdownLiveProvider implements vscode.CustomTextEditorProvider {
+export class VellumEditorProvider implements vscode.CustomTextEditorProvider {
   public static currentPanel: vscode.WebviewPanel | undefined;
   public static currentDocument: vscode.TextDocument | undefined;
   public static openPanels: { panel: vscode.WebviewPanel; document: vscode.TextDocument }[] = [];
@@ -12,9 +12,9 @@ export class MarkdownLiveProvider implements vscode.CustomTextEditorProvider {
 
   /** Tell each open editor which of its wikilinks point at no note. */
   public static postLinkState(only?: vscode.WebviewPanel) {
-    const index = MarkdownLiveProvider.linkIndex;
+    const index = VellumEditorProvider.linkIndex;
     if (!index) return;
-    for (const { panel, document } of MarkdownLiveProvider.openPanels) {
+    for (const { panel, document } of VellumEditorProvider.openPanels) {
       if (only && panel !== only) continue;
       void panel.webview.postMessage({
         type: 'linkState',
@@ -29,28 +29,28 @@ export class MarkdownLiveProvider implements vscode.CustomTextEditorProvider {
   }
 
   public static postCommandToActiveWebview(command: string) {
-    if (MarkdownLiveProvider.currentPanel) {
-      MarkdownLiveProvider.currentPanel.webview.postMessage({ type: 'command', command });
+    if (VellumEditorProvider.currentPanel) {
+      VellumEditorProvider.currentPanel.webview.postMessage({ type: 'command', command });
     }
   }
 
   public static insertTextToActiveWebview(text: string) {
-    if (MarkdownLiveProvider.currentPanel) {
-      MarkdownLiveProvider.currentPanel.webview.postMessage({ type: 'insertText', text });
+    if (VellumEditorProvider.currentPanel) {
+      VellumEditorProvider.currentPanel.webview.postMessage({ type: 'insertText', text });
     } else if (vscode.window.activeTextEditor) {
       const editor = vscode.window.activeTextEditor;
       editor.edit((editBuilder) => {
         editBuilder.insert(editor.selection.active, text);
       });
     } else {
-      vscode.window.showWarningMessage('No active Markdown Live Editor found to insert template.');
+      vscode.window.showWarningMessage('No active Vellum editor found to insert template.');
     }
   }
 
   public static register(context: vscode.ExtensionContext): vscode.Disposable {
-    const provider = new MarkdownLiveProvider(context);
+    const provider = new VellumEditorProvider(context);
     const providerRegistration = vscode.window.registerCustomEditorProvider(
-      MarkdownLiveProvider.viewType,
+      VellumEditorProvider.viewType,
       provider,
       {
         webviewOptions: { retainContextWhenHidden: true },
@@ -59,8 +59,8 @@ export class MarkdownLiveProvider implements vscode.CustomTextEditorProvider {
 
     context.subscriptions.push(
       vscode.workspace.onDidChangeConfiguration((e) => {
-        if (e.affectsConfiguration('markdownLive')) {
-          for (const { panel, document } of MarkdownLiveProvider.openPanels) {
+        if (e.affectsConfiguration('vellum')) {
+          for (const { panel, document } of VellumEditorProvider.openPanels) {
             panel.webview.html = getHtmlForWebview(panel.webview, document, context);
           }
         }
@@ -70,7 +70,7 @@ export class MarkdownLiveProvider implements vscode.CustomTextEditorProvider {
     return providerRegistration;
   }
 
-  private static readonly viewType = 'markdownLive.editor';
+  private static readonly viewType = 'vellum.editor';
 
   constructor(private readonly context: vscode.ExtensionContext) {}
 
@@ -104,14 +104,14 @@ export class MarkdownLiveProvider implements vscode.CustomTextEditorProvider {
       }
     }
 
-    const config = vscode.workspace.getConfiguration('markdownLive');
+    const config = vscode.workspace.getConfiguration('vellum');
     const lang = config.get<string>('language', 'en');
 
     if (isDiffEditor) {
       const title =
         lang === 'vi'
-          ? 'Live Editor không hỗ trợ xem Git Diff'
-          : 'Live Editor does not support Git Diff view';
+          ? 'Vellum không hỗ trợ xem Git Diff'
+          : 'Vellum does not support Git Diff view';
       const desc =
         lang === 'vi'
           ? 'Giao diện xem Diff chia đôi màn hình hiện chỉ khả dụng ở trình soạn thảo mặc định của VS Code.'
@@ -136,10 +136,10 @@ export class MarkdownLiveProvider implements vscode.CustomTextEditorProvider {
         </head>
         <body>
           <div class="icon">🔍</div>
-          <h2>${title}</h2>
-          <p>${desc}</p>
+          <h2>${escapeHtml(title)}</h2>
+          <p>${escapeHtml(desc)}</p>
           <br/>
-          <button id="reopen">${btn}</button>
+          <button id="reopen">${escapeHtml(btn)}</button>
           <script nonce="${nonce}">
             const api = acquireVsCodeApi();
             document.getElementById('reopen').addEventListener('click', () => api.postMessage({ command: 'reopen' }));
@@ -148,7 +148,7 @@ export class MarkdownLiveProvider implements vscode.CustomTextEditorProvider {
         </html>
       `;
       webviewPanel.webview.onDidReceiveMessage(async (e) => {
-        if (e.command === 'reopen') {
+        if (e && typeof e === 'object' && e.command === 'reopen') {
           if (diffTab && diffTab.input instanceof vscode.TabInputTextDiff) {
             const original = diffTab.input.original;
             const modified = diffTab.input.modified;
@@ -183,17 +183,17 @@ export class MarkdownLiveProvider implements vscode.CustomTextEditorProvider {
     };
     webviewPanel.webview.html = getHtmlForWebview(webviewPanel.webview, document, this.context);
 
-    MarkdownLiveProvider.openPanels.push({ panel: webviewPanel, document });
+    VellumEditorProvider.openPanels.push({ panel: webviewPanel, document });
 
     webviewPanel.onDidChangeViewState((e) => {
       if (e.webviewPanel.active) {
-        MarkdownLiveProvider.currentPanel = e.webviewPanel;
-        MarkdownLiveProvider.currentDocument = document;
+        VellumEditorProvider.currentPanel = e.webviewPanel;
+        VellumEditorProvider.currentDocument = document;
       }
     });
     if (webviewPanel.active) {
-      MarkdownLiveProvider.currentPanel = webviewPanel;
-      MarkdownLiveProvider.currentDocument = document;
+      VellumEditorProvider.currentPanel = webviewPanel;
+      VellumEditorProvider.currentDocument = document;
     }
 
     // Send initial content
@@ -219,12 +219,12 @@ export class MarkdownLiveProvider implements vscode.CustomTextEditorProvider {
 
     webviewPanel.onDidDispose(() => {
       changeDocumentSubscription.dispose();
-      MarkdownLiveProvider.openPanels = MarkdownLiveProvider.openPanels.filter(
+      VellumEditorProvider.openPanels = VellumEditorProvider.openPanels.filter(
         (p) => p.panel !== webviewPanel,
       );
-      if (MarkdownLiveProvider.currentPanel === webviewPanel) {
-        MarkdownLiveProvider.currentPanel = undefined;
-        MarkdownLiveProvider.currentDocument = undefined;
+      if (VellumEditorProvider.currentPanel === webviewPanel) {
+        VellumEditorProvider.currentPanel = undefined;
+        VellumEditorProvider.currentDocument = undefined;
       }
     });
 

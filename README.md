@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/icon.png" alt="Vellum: a folded ivory V with an amber corner on ink navy" width="128" height="128">
+  <img src="assets/icon.png" alt="Vellum: an ivory V made from a folded page with an amber corner, on ink navy" width="128" height="128">
 </p>
 
 # Vellum Markdown Editor
@@ -57,7 +57,7 @@ selection references, and PDF export.
 <details>
 <summary>See selection handoff to the normal VS Code editor</summary>
 
-Select a paragraph, then run **Markdown Live: Reveal Selection in Text Editor** to
+Select a paragraph, then run **Vellum: Reveal Selection in Text Editor** to
 open the same source lines beside Vellum.
 
 ![Selected rendered paragraph beside its selected Markdown source line in VS Code.](docs/images/06-reveal-selection.png)
@@ -122,12 +122,12 @@ Vellum links notes the way Obsidian does, and stores them as plain `[[wikilinks]
   closing `]]` by hand works too. `[[Note#Heading]]`, `[[Note|shown text]]` and `![[Note]]` are
   kept exactly as written.
 - **Follow a link.** Click it. A link to a note that does not exist is shown dashed, and
-  clicking it creates the note, in `markdownLive.defaultNoteDirectory` if set, otherwise beside
+  clicking it creates the note, in `vellum.defaultNoteDirectory` if set, otherwise beside
   the note you are in.
 - **Resolution.** `[[Note]]` finds `Note.md` anywhere in the workspace, ignoring case.
   `[[folder/Note]]` narrows it. When two notes share a name, Vellum writes the shortest path
   that is unambiguous.
-- **Backlinks panel.** In the Markdown Live sidebar. For the note in focus it lists *linked
+- **Backlinks panel.** In the Vellum sidebar. For the note in focus it lists *linked
   mentions* (every line in another note that links here, wikilink or Markdown link) and
   *unlinked mentions* (its name appearing as plain text), with a button to turn a mention into
   a link.
@@ -138,7 +138,7 @@ Vellum links notes the way Obsidian does, and stores them as plain `[[wikilinks]
   note.
 - **Rename safely.** Rename or move a note or a folder in the Explorer and every link to it is
   rewritten in the same step, so one undo reverts both. Headings and shown text are kept; links
-  that still resolve are left alone. Turn this off with `markdownLive.updateLinksOnRename`.
+  that still resolve are left alone. Turn this off with `vellum.updateLinksOnRename`.
 - **In the plain text editor too.** Wikilinks are clickable and `[[` completes note names.
 
 Limits: `![[Note]]` renders as a link, not an inline copy of the note. Heading links open the
@@ -148,7 +148,7 @@ write the pipe as `\|`. Links resolve within one workspace folder.
 
 ## Note graph
 
-**Markdown Live: Show Note Graph** opens a panel beside the editor that draws the note in focus
+**Vellum: Show Note Graph** opens a panel beside the editor that draws the note in focus
 and the notes linked to it, in either direction. Run it from the Command Palette, the Backlinks
 panel's title bar or the editor's `…` menu. Nothing is loaded, compiled or indexed for the graph
 until the command runs, and there is no setting to enable.
@@ -161,7 +161,7 @@ until the command runs, and there is no setting to enable.
   where they are. Tests cover the rebuild; the effect has not been watched in VS Code. A panel
   hidden behind another tab does no work until it is shown again.
 - **It is bounded.** It opens one link away from the note. *Links away* widens that to two or
-  three, and `markdownLive.graph.depth` sets where it starts. At most 150 notes are drawn; when
+  three, and `vellum.graph.depth` sets where it starts. At most 150 notes are drawn; when
   more are in range the panel says how many are hidden and *Show more* doubles the limit, up
   to 1,000. Nearer notes are kept first.
 - **Open a note** by double-clicking it, by selecting it (click, arrow keys or the search box)
@@ -214,7 +214,7 @@ for the [Claude Code extension](https://marketplace.visualstudio.com/items?itemN
   in the Markdown file and written as `@notes/plan.md#18-19`, the form Claude's prompt box
   accepts. With nothing selected the reference is the whole file. The reference is always copied
   to the clipboard as well.
-- **How it reaches Claude** is set by `markdownLive.claudeDelivery`:
+- **How it reaches Claude** is set by `vellum.claudeDelivery`:
   - `selection` (default): the note opens in a text editor beside Vellum with those lines
     selected. Claude attaches the open file and selection by itself, and if Claude's "Insert
     @-Mention Reference" command is available Vellum runs it.
@@ -228,7 +228,7 @@ for the [Claude Code extension](https://marketplace.visualstudio.com/items?itemN
 - **Link context.** *Copy Note and Its Links as AI Context* copies the note, the notes that link
   to it (with line numbers), the notes it links to and any links to missing notes, as
   `@`-references. With Claude installed it offers to open them in a new Claude tab.
-- **Other assistants.** `markdownLive.aiTarget` chooses `claude`, `antigravity`, `chat` (the
+- **Other assistants.** `vellum.aiTarget` chooses `claude`, `antigravity`, `chat` (the
   built-in chat) or `clipboard`; `auto` picks the first that is installed.
 
 Limits: with nothing selected and Vellum focused, Claude does not see which note is open; use
@@ -331,17 +331,23 @@ code --install-extension vellum-markdown-editor-*.vsix
 After replacing an installed build, run **Developer: Reload Window** from the Command
 Palette. To reinstall the same version, add `--force` to `code --install-extension`.
 
-Vellum keeps upstream's command and setting identifiers (`markdown-live.*`, `markdownLive.*`),
-so existing settings and keybindings carry over. For the same reason, **do not install it
-alongside the upstream extension**: the two would register the same commands and editor.
+Every command, setting and view, and the editor itself, has a `vellum` name (`vellum.*`;
+the sidebar is `vellumSidebar`), and every command
+appears in the Command Palette under **Vellum**. Versions before 0.6.0 used upstream's
+`markdown-live.*` and `markdownLive.*` names. 0.6.0 dropped them without aliases: settings and
+keybindings written for an older version must be renamed by hand (replace the prefix with
+`vellum.`), and a `workbench.editorAssociations` entry for `markdownLive.editor` becomes
+`vellum.editor`. Vellum no longer shares identifiers with the upstream extension, but **do not install the two
+together**: both register themselves as the default editor for `.md` files, and upstream's
+`Ctrl+Shift+E` applies everywhere.
 
 ## Use
 
 Open a `.md` file, then any of:
 
 1. `Ctrl + Alt + Shift + M` (`Cmd + Ctrl + Shift + M` on macOS).
-2. Right-click the file in the Explorer and choose **Open in Markdown Live Editor**.
-3. Click the pencil icon at the top right of the text editor.
+2. Right-click the file in the Explorer and choose **Open in Vellum**.
+3. Click the Vellum icon at the top right of the text editor.
 
 For a guided smoke check, copy the [demo workspace](docs/demo) and follow the
 [screenshot walkthrough](docs/WALKTHROUGH.md). It covers editing and saving, source mode,
@@ -350,7 +356,7 @@ and export. The [feature test report](docs/TESTING.md) records the observed resu
 
 | Command | macOS | Windows and Linux |
 |---|---|---|
-| Open live editor | `Cmd + Ctrl + Shift + M` | `Ctrl + Alt + Shift + M` |
+| Open in Vellum | `Cmd + Ctrl + Shift + M` | `Ctrl + Alt + Shift + M` |
 | Send selection to AI assistant | `Cmd + Shift + L` | `Ctrl + Shift + L` |
 | Reveal selection in text editor | `Cmd + Ctrl + Shift + T` | `Ctrl + Alt + Shift + T` |
 | Insert link | `Cmd + K` | `Ctrl + K` |
@@ -364,24 +370,24 @@ and export. The [feature test report](docs/TESTING.md) records the observed resu
 
 | Setting | Default | Purpose |
 |---|---|---|
-| `markdownLive.language` | `en` | Interface language (`en` or `vi`) |
-| `markdownLive.fontFamily` | `sans-serif` | `sans-serif` or `serif`; local fonts only |
-| `markdownLive.tableDisplayMode` | `scroll` | `scroll` or `wrap` for wide tables |
-| `markdownLive.enableSlashCommand` | `true` | The `/` menu |
-| `markdownLive.defaultNoteDirectory` | empty | Where new notes are created |
-| `markdownLive.sidebarScanDirectory` | empty | Folder the sidebar lists |
-| `markdownLive.templateFolder` | empty | Folder of note templates |
-| `markdownLive.imageDirectory` | `assets/images` | Where pasted images are saved |
-| `markdownLive.imagePublicPath` | empty | Prefix for image paths that start with `/` |
-| `markdownLive.printHeaderFormat` | `{title}` | PDF header; accepts front-matter variables |
-| `markdownLive.printFooterFormat` | `{signature}` | PDF footer |
-| `markdownLive.printPageNumberFormat` | `{page}` | PDF page numbering |
-| `markdownLive.printFontFamily` | empty | Font for PDF export |
-| `markdownLive.printAutoTOC` | `false` | Insert a contents page when exporting |
-| `markdownLive.updateLinksOnRename` | `true` | Rewrite links when a note or folder is renamed or moved |
-| `markdownLive.aiTarget` | `auto` | Assistant for Send Selection: `auto`, `claude`, `antigravity`, `chat`, `clipboard` |
-| `markdownLive.claudeDelivery` | `selection` | How a selection reaches Claude Code: `selection`, `newTab`, `clipboard` |
-| `markdownLive.graph.depth` | `1` | How many links away from the note the Note Graph shows when it opens (1 to 3) |
+| `vellum.language` | `en` | Interface language (`en` or `vi`) |
+| `vellum.fontFamily` | `sans-serif` | `sans-serif` or `serif`; local fonts only |
+| `vellum.tableDisplayMode` | `scroll` | `scroll` or `wrap` for wide tables |
+| `vellum.enableSlashCommand` | `true` | The `/` menu |
+| `vellum.defaultNoteDirectory` | empty | Where new notes are created |
+| `vellum.sidebarScanDirectory` | empty | Folder the sidebar lists |
+| `vellum.templateFolder` | empty | Folder of note templates |
+| `vellum.imageDirectory` | `assets/images` | Where pasted images are saved |
+| `vellum.imagePublicPath` | empty | Prefix for image paths that start with `/` |
+| `vellum.printHeaderFormat` | `{title}` | PDF header; accepts front-matter variables |
+| `vellum.printFooterFormat` | `{signature}` | PDF footer |
+| `vellum.printPageNumberFormat` | `{page}` | PDF page numbering |
+| `vellum.printFontFamily` | empty | Font for PDF export |
+| `vellum.printAutoTOC` | `false` | Insert a contents page when exporting |
+| `vellum.updateLinksOnRename` | `true` | Rewrite links when a note or folder is renamed or moved |
+| `vellum.aiTarget` | `auto` | Assistant for Send Selection: `auto`, `claude`, `antigravity`, `chat`, `clipboard` |
+| `vellum.claudeDelivery` | `selection` | How a selection reaches Claude Code: `selection`, `newTab`, `clipboard` |
+| `vellum.graph.depth` | `1` | How many links away from the note the Note Graph shows when it opens (1 to 3) |
 
 ## Development plans
 

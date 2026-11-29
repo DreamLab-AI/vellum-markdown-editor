@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#222d52"/>
+      <stop offset="1" stop-color="#0c1124"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf5e6"/>
+      <stop offset="1" stop-color="#eadcbd"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9dcc0"/>
+      <stop offset="1" stop-color="#bfae88"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc24d"/>
+      <stop offset="1" stop-color="#f08a1c"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="58" fill="url(#bg)"/>
+  <!-- right arm: the back of the sheet, with its top corner turned down -->
+  <path d="M158 56 H184 L206 82 L150 206 H106 Z" fill="url(#right)" stroke="url(#right)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M184 56 L206 82 H188 Q184 82 184 78 Z" fill="url(#ear)" stroke="url(#ear)" stroke-width="5" stroke-linejoin="round"/>
+  <!-- soft shadow where the front arm crosses the back one -->
+  <path d="M128 150 L150 206 H118 Z" fill="#0c1124" opacity=".22"/>
+  <!-- left arm: the front of the sheet -->
+  <path d="M46 56 H94 L150 206 H106 Z" fill="url(#left)" stroke="url(#left)" stroke-width="6" stroke-linejoin="round"/>
+  <!-- three ruled lines: it is a page of writing -->
+  <g stroke="#c9b88f" stroke-width="5" stroke-linecap="round" opacity=".85">
+    <path d="M70 84 H93"/><path d="M80 110 H103"/><path d="M90 136 H113"/>
+  </g>
+</svg>

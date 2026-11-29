@@ -5,6 +5,24 @@ All notable changes to Vellum Markdown Editor are documented here, followed by u
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.6.0] - 2026-11-29
+
+### Changed (breaking)
+* **Everything is now named Vellum.** Commands are `vellum.*` (were `markdown-live.*`), settings are `vellum.*` (were `markdownLive.*`), the editor is `vellum.editor`, and the sidebar and its views are `vellumSidebar`, `vellum.fileBrowser` and `vellum.backlinks`. Every command has the category **Vellum**, so the Command Palette lists all of them under that word; before, some were under "Markdown Live" and some had no prefix. The old names are removed without aliases or migration. Settings and keybindings written for 0.5.0 or earlier must be renamed by hand (replace the prefix with `vellum.`), a `workbench.editorAssociations` entry for `markdownLive.editor` becomes `vellum.editor`, and the sidebar returns to its default position. Covered by unit tests on the manifest and the registered commands; not yet run in an installed VS Code.
+* "Open in Markdown Live Editor" is now **Open in Vellum**.
+
+### Added
+* A redrawn extension icon, and a Vellum mark for the activity bar and the editor title button in place of the generic Markdown and pencil glyphs.
+
+### Changed
+* The link-context block copied from the Backlinks panel now gives the count of links to notes that do not exist yet in its heading, as the other two headings do, and says how many it left out when the list is cut short. Covered by unit tests; not run from the Backlinks panel in VS Code.
+
+### Fixed
+* Clicking a link whose target contains a bare `%` (a percent sign that is not part of a valid escape, such as a file named `100%.md`) did nothing, because decoding the target threw before the link was handled. A target that cannot be decoded is now used as written. No test covers it and it was not clicked in an installed VS Code.
+* `vellum-graph` now refuses extra positional arguments, and `--depth` and `--max` values outside the documented 1 to 3 and 10 to 1,000, with a usage error. Extra arguments were silently ignored before, so `neighbours Plan depth 2` answered with the default depth.
+* The page shown in place of a Git diff escapes its text and checks the shape of the message from its button. Hardening only: the text is fixed and no injection existed.
+* `Ctrl+Shift+E` (Insert Template) applied everywhere in VS Code and replaced the built-in Show Explorer shortcut. It now applies only in a Markdown text editor, or with a Vellum editor active and focus outside the sidebars, panel and terminal. The other editor shortcuts (`Ctrl+K`, `Ctrl+Shift+B`, `Ctrl+Shift+T`, `Ctrl+Shift+C`, `Ctrl+I` and the rest) get the same scope: before, they replaced VS Code's own shortcuts whenever a Vellum tab was active, even with focus in the Explorer or the terminal. The `when` clauses are checked by a unit test for shape only; the behaviour was not tried in VS Code.
+
 ## [0.5.0] - 2026-11-23
 
 ### Changed

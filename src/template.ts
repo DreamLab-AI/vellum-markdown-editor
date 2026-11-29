@@ -1,13 +1,13 @@
 import * as vscode from 'vscode';
-import { MarkdownLiveProvider } from './editorProvider';
+import { VellumEditorProvider } from './editorProvider';
 
 export async function insertTemplateCommand() {
-  const config = vscode.workspace.getConfiguration('markdownLive');
+  const config = vscode.workspace.getConfiguration('vellum');
   const templateFolder = config.get<string>('templateFolder');
 
   if (!templateFolder) {
     vscode.window.showErrorMessage(
-      'Template folder not configured. Please set "markdownLive.templateFolder" in settings (e.g., "templates").',
+      'Template folder not configured. Please set "vellum.templateFolder" in settings (e.g., "templates").',
     );
     return;
   }
@@ -52,13 +52,13 @@ export async function insertTemplateCommand() {
   content = processTemplate(content);
 
   // Insert into active editor
-  MarkdownLiveProvider.insertTextToActiveWebview(content);
+  VellumEditorProvider.insertTextToActiveWebview(content);
 }
 
 function processTemplate(content: string): string {
   // 1. tp.file.title
   let title = 'Untitled';
-  const currentDoc = MarkdownLiveProvider.currentDocument;
+  const currentDoc = VellumEditorProvider.currentDocument;
 
   const getBasename = (uri: vscode.Uri) => {
     const pathParts = uri.path.split('/');

@@ -1,5 +1,5 @@
 import * as vscode from 'vscode';
-import { MarkdownLiveProvider } from './editorProvider';
+import { VellumEditorProvider } from './editorProvider';
 import { insertTemplateCommand } from './template';
 import { registerFileDeletionHandler } from './handlers/fileDeletionHandler';
 import { SidebarProvider } from './sidebarProvider';
@@ -10,18 +10,18 @@ import { GraphPanel } from './graph/graphPanel';
 
 export function activate(context: vscode.ExtensionContext) {
   // Register the custom editor provider
-  context.subscriptions.push(MarkdownLiveProvider.register(context));
+  context.subscriptions.push(VellumEditorProvider.register(context));
 
   // Link index, Backlinks panel, link updates on rename, wikilinks in text
   const linkIndex = registerLinks(context);
-  MarkdownLiveProvider.linkIndex = linkIndex;
+  VellumEditorProvider.linkIndex = linkIndex;
   context.subscriptions.push(
-    linkIndex.onDidChange(() => MarkdownLiveProvider.postLinkState()),
-    vscode.commands.registerCommand('markdown-live.copyLinkContext', () =>
+    linkIndex.onDidChange(() => VellumEditorProvider.postLinkState()),
+    vscode.commands.registerCommand('vellum.copyLinkContext', () =>
       copyLinkContext(linkIndex),
     ),
     // The note graph loads nothing until this command runs.
-    vscode.commands.registerCommand('markdown-live.showGraph', () =>
+    vscode.commands.registerCommand('vellum.showGraph', () =>
       GraphPanel.show(context.extensionUri, linkIndex),
     ),
   );
@@ -44,17 +44,17 @@ export function activate(context: vscode.ExtensionContext) {
   mdWatcher.onDidDelete(() => sidebarProvider.refresh());
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('markdown-live.refreshSidebar', () => {
+    vscode.commands.registerCommand('vellum.refreshSidebar', () => {
       sidebarProvider.refresh();
     }),
   );
 
-  // Register the command to open Live Editor manually
+  // Register the command to open a note in Vellum manually
   context.subscriptions.push(
-    vscode.commands.registerCommand('markdown-live.openLiveEditor', (uri?: vscode.Uri) => {
+    vscode.commands.registerCommand('vellum.openLiveEditor', (uri?: vscode.Uri) => {
       const targetUri = uri || vscode.window.activeTextEditor?.document.uri;
       if (targetUri) {
-        vscode.commands.executeCommand('vscode.openWith', targetUri, 'markdownLive.editor');
+        vscode.commands.executeCommand('vscode.openWith', targetUri, 'vellum.editor');
       }
     }),
   );
@@ -82,20 +82,20 @@ export function activate(context: vscode.ExtensionContext) {
 
   commands.forEach((cmd) => {
     context.subscriptions.push(
-      vscode.commands.registerCommand(`markdown-live.${cmd}`, () => {
-        MarkdownLiveProvider.postCommandToActiveWebview(cmd);
+      vscode.commands.registerCommand(`vellum.${cmd}`, () => {
+        VellumEditorProvider.postCommandToActiveWebview(cmd);
       }),
     );
   });
 
   context.subscriptions.push(
-    vscode.commands.registerCommand('markdown-live.insertTemplate', () => {
+    vscode.commands.registerCommand('vellum.insertTemplate', () => {
       insertTemplateCommand();
     }),
-    vscode.commands.registerCommand('markdown-live.newNote', () => {
+    vscode.commands.registerCommand('vellum.newNote', () => {
       NoteManager.createNewNote().then(() => sidebarProvider.refresh());
     }),
-    vscode.commands.registerCommand('markdown-live.newNoteFromTemplate', () => {
+    vscode.commands.registerCommand('vellum.newNoteFromTemplate', () => {
       NoteManager.createNewNoteFromTemplate().then(() => sidebarProvider.refresh());
     }),
   );

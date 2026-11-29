@@ -2,7 +2,7 @@
   "name": "vellum-markdown-editor",
   "displayName": "Vellum Markdown Editor",
   "description": "A live WYSIWYG Markdown editor for VS Code with Pele-rendered diagrams and hardened webviews. A modified version of Obsidian-style Markdown Live Editor by Thinh Vu.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "publisher": "dreamlab-ai",
   "author": {
     "name": "DreamLab AI Consulting Ltd"
@@ -48,7 +48,7 @@
   "contributes": {
     "customEditors": [
       {
-        "viewType": "markdownLive.editor",
+        "viewType": "vellum.editor",
         "displayName": "Vellum Markdown Editor",
         "selector": [
           {
@@ -66,21 +66,21 @@
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "markdownLiveSidebar",
-          "title": "Markdown Live",
-          "icon": "$(markdown)"
+          "id": "vellumSidebar",
+          "title": "Vellum",
+          "icon": "assets/vellum-mark.svg"
         }
       ]
     },
     "views": {
-      "markdownLiveSidebar": [
+      "vellumSidebar": [
         {
           "type": "webview",
-          "id": "markdownLive.fileBrowser",
+          "id": "vellum.fileBrowser",
           "name": "Notes"
         },
         {
-          "id": "markdownLive.backlinks",
+          "id": "vellum.backlinks",
           "name": "Backlinks"
         }
       ]
@@ -88,342 +88,365 @@
     "menus": {
       "editor/title": [
         {
-          "command": "markdown-live.openLiveEditor",
+          "command": "vellum.openLiveEditor",
           "group": "navigation",
           "when": "resourceLangId == markdown"
         },
         {
-          "command": "markdown-live.showGraph",
+          "command": "vellum.showGraph",
           "group": "3_open@9",
-          "when": "resourceLangId == markdown || activeCustomEditorId == markdownLive.editor"
+          "when": "resourceLangId == markdown || activeCustomEditorId == vellum.editor"
         }
       ],
       "explorer/context": [
         {
-          "command": "markdown-live.openLiveEditor",
+          "command": "vellum.openLiveEditor",
           "group": "navigation",
           "when": "resourceLangId == markdown"
         }
       ],
       "view/title": [
         {
-          "command": "markdown-live.newNote",
-          "when": "view == markdownLive.fileBrowser",
+          "command": "vellum.newNote",
+          "when": "view == vellum.fileBrowser",
           "group": "navigation@1"
         },
         {
-          "command": "markdown-live.refreshSidebar",
-          "when": "view == markdownLive.fileBrowser",
+          "command": "vellum.refreshSidebar",
+          "when": "view == vellum.fileBrowser",
           "group": "navigation@2"
         },
         {
-          "command": "markdown-live.refreshBacklinks",
-          "when": "view == markdownLive.backlinks",
+          "command": "vellum.refreshBacklinks",
+          "when": "view == vellum.backlinks",
           "group": "navigation"
         },
         {
-          "command": "markdown-live.copyLinkContext",
-          "when": "view == markdownLive.backlinks",
+          "command": "vellum.copyLinkContext",
+          "when": "view == vellum.backlinks",
           "group": "navigation"
         },
         {
-          "command": "markdown-live.showGraph",
-          "when": "view == markdownLive.backlinks",
+          "command": "vellum.showGraph",
+          "when": "view == vellum.backlinks",
           "group": "navigation"
         }
       ],
       "view/item/context": [
         {
-          "command": "markdown-live.linkMention",
-          "when": "view == markdownLive.backlinks && viewItem == unlinked-mention",
+          "command": "vellum.linkMention",
+          "when": "view == vellum.backlinks && viewItem == unlinked-mention",
           "group": "inline@1"
         },
         {
-          "command": "markdown-live.openMentionInText",
-          "when": "view == markdownLive.backlinks && viewItem =~ /mention$/",
+          "command": "vellum.openMentionInText",
+          "when": "view == vellum.backlinks && viewItem =~ /mention$/",
           "group": "inline@2"
         }
       ],
       "commandPalette": [
         {
-          "command": "markdown-live.linkMention",
+          "command": "vellum.linkMention",
           "when": "false"
         },
         {
-          "command": "markdown-live.openMentionInText",
+          "command": "vellum.openMentionInText",
           "when": "false"
         },
         {
-          "command": "markdown-live.openNote",
+          "command": "vellum.openNote",
           "when": "false"
         },
         {
-          "command": "markdown-live.followWikilink",
+          "command": "vellum.followWikilink",
           "when": "false"
         }
       ]
     },
     "commands": [
       {
-        "command": "markdown-live.openLiveEditor",
-        "title": "Open in Markdown Live Editor",
-        "icon": "$(edit)"
+        "command": "vellum.openLiveEditor",
+        "title": "Open in Vellum",
+        "icon": {
+          "light": "assets/vellum-mark-light.svg",
+          "dark": "assets/vellum-mark-dark.svg"
+        },
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.sendToAI",
+        "command": "vellum.sendToAI",
         "title": "Send Selection to AI Assistant",
-        "category": "Markdown Live"
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.newNote",
+        "command": "vellum.newNote",
         "title": "New Note",
-        "icon": "$(add)"
+        "icon": "$(add)",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.newNoteFromTemplate",
-        "title": "New Note from Template"
+        "command": "vellum.newNoteFromTemplate",
+        "title": "New Note from Template",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.refreshSidebar",
+        "command": "vellum.refreshSidebar",
         "title": "Refresh Notes",
-        "icon": "$(refresh)"
+        "icon": "$(refresh)",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertLink",
-        "title": "Markdown Live: Insert Link"
+        "command": "vellum.insertLink",
+        "title": "Insert Link",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.save",
-        "title": "Markdown Live: Save File"
+        "command": "vellum.save",
+        "title": "Save",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertTable",
-        "title": "Markdown Live: Insert Table"
+        "command": "vellum.insertTable",
+        "title": "Insert Table",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertHeading1",
-        "title": "Markdown Live: Heading 1"
+        "command": "vellum.insertHeading1",
+        "title": "Heading 1",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertHeading2",
-        "title": "Markdown Live: Heading 2"
+        "command": "vellum.insertHeading2",
+        "title": "Heading 2",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertHeading3",
-        "title": "Markdown Live: Heading 3"
+        "command": "vellum.insertHeading3",
+        "title": "Heading 3",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertHeading4",
-        "title": "Markdown Live: Heading 4"
+        "command": "vellum.insertHeading4",
+        "title": "Heading 4",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertHeading5",
-        "title": "Markdown Live: Heading 5"
+        "command": "vellum.insertHeading5",
+        "title": "Heading 5",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertHeading6",
-        "title": "Markdown Live: Heading 6"
+        "command": "vellum.insertHeading6",
+        "title": "Heading 6",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertCodeBlock",
-        "title": "Markdown Live: Code Block"
+        "command": "vellum.insertCodeBlock",
+        "title": "Code Block",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertBlockquote",
-        "title": "Markdown Live: Blockquote"
+        "command": "vellum.insertBlockquote",
+        "title": "Blockquote",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertImage",
-        "title": "Markdown Live: Insert Image"
+        "command": "vellum.insertImage",
+        "title": "Insert Image",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.toggleBold",
-        "title": "Markdown Live: Bold"
+        "command": "vellum.toggleBold",
+        "title": "Bold",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.toggleItalic",
-        "title": "Markdown Live: Toggle Italic"
+        "command": "vellum.toggleItalic",
+        "title": "Italic",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.insertTemplate",
-        "title": "Markdown Live: Insert Template"
+        "command": "vellum.insertTemplate",
+        "title": "Insert Template",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.refreshBacklinks",
+        "command": "vellum.refreshBacklinks",
         "title": "Refresh Backlinks",
-        "category": "Markdown Live",
+        "category": "Vellum",
         "icon": "$(refresh)"
       },
       {
-        "command": "markdown-live.linkMention",
+        "command": "vellum.linkMention",
         "title": "Link This Mention",
-        "category": "Markdown Live",
+        "category": "Vellum",
         "icon": "$(link)"
       },
       {
-        "command": "markdown-live.openMentionInText",
+        "command": "vellum.openMentionInText",
         "title": "Open at Line in Text Editor",
-        "category": "Markdown Live",
+        "category": "Vellum",
         "icon": "$(go-to-file)"
       },
       {
-        "command": "markdown-live.openNote",
-        "title": "Open Note in Live Editor",
-        "category": "Markdown Live"
+        "command": "vellum.openNote",
+        "title": "Open Note in Vellum",
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.followWikilink",
+        "command": "vellum.followWikilink",
         "title": "Follow Wikilink",
-        "category": "Markdown Live"
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.revealSelection",
+        "command": "vellum.revealSelection",
         "title": "Reveal Selection in Text Editor",
-        "category": "Markdown Live",
+        "category": "Vellum",
         "icon": "$(go-to-file)"
       },
       {
-        "command": "markdown-live.copyReference",
+        "command": "vellum.copyReference",
         "title": "Copy @-Reference to Selection",
-        "category": "Markdown Live"
+        "category": "Vellum"
       },
       {
-        "command": "markdown-live.copyLinkContext",
+        "command": "vellum.copyLinkContext",
         "title": "Copy Note and Its Links as AI Context",
-        "category": "Markdown Live",
+        "category": "Vellum",
         "icon": "$(references)"
       },
       {
-        "command": "markdown-live.showGraph",
+        "command": "vellum.showGraph",
         "title": "Show Note Graph",
-        "category": "Markdown Live",
+        "category": "Vellum",
         "icon": "$(type-hierarchy)"
       }
     ],
     "keybindings": [
       {
-        "command": "markdown-live.openLiveEditor",
+        "command": "vellum.openLiveEditor",
         "key": "ctrl+alt+shift+m",
         "mac": "cmd+ctrl+shift+m",
         "when": "resourceLangId == markdown"
       },
       {
-        "command": "markdown-live.sendToAI",
+        "command": "vellum.sendToAI",
         "key": "ctrl+shift+l",
         "mac": "cmd+shift+l",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertLink",
+        "command": "vellum.insertLink",
         "key": "ctrl+k",
         "mac": "cmd+k",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.save",
+        "command": "vellum.save",
         "key": "ctrl+s",
         "mac": "cmd+s",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertTable",
+        "command": "vellum.insertTable",
         "key": "ctrl+shift+t",
         "mac": "cmd+opt+t",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertHeading1",
+        "command": "vellum.insertHeading1",
         "key": "ctrl+shift+1",
         "mac": "cmd+opt+1",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertHeading2",
+        "command": "vellum.insertHeading2",
         "key": "ctrl+shift+2",
         "mac": "cmd+opt+2",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertHeading3",
+        "command": "vellum.insertHeading3",
         "key": "ctrl+shift+3",
         "mac": "cmd+opt+3",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertHeading4",
+        "command": "vellum.insertHeading4",
         "key": "ctrl+shift+4",
         "mac": "cmd+opt+4",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertHeading5",
+        "command": "vellum.insertHeading5",
         "key": "ctrl+shift+5",
         "mac": "cmd+opt+5",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertHeading6",
+        "command": "vellum.insertHeading6",
         "key": "ctrl+shift+6",
         "mac": "cmd+opt+6",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertCodeBlock",
+        "command": "vellum.insertCodeBlock",
         "key": "ctrl+shift+c",
         "mac": "cmd+opt+c",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertBlockquote",
+        "command": "vellum.insertBlockquote",
         "key": "ctrl+shift+q",
         "mac": "cmd+opt+q",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertImage",
+        "command": "vellum.insertImage",
         "key": "ctrl+shift+i",
         "mac": "cmd+opt+i",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.toggleBold",
+        "command": "vellum.toggleBold",
         "key": "ctrl+shift+b",
         "mac": "cmd+opt+b",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.toggleItalic",
+        "command": "vellum.toggleItalic",
         "key": "ctrl+i",
         "mac": "cmd+i",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       },
       {
-        "command": "markdown-live.insertTemplate",
+        "command": "vellum.insertTemplate",
         "key": "ctrl+shift+e",
-        "mac": "cmd+shift+e"
+        "mac": "cmd+shift+e",
+        "when": "(activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus) || (editorTextFocus && editorLangId == markdown)"
       },
       {
-        "command": "markdown-live.revealSelection",
+        "command": "vellum.revealSelection",
         "key": "ctrl+alt+shift+t",
         "mac": "cmd+ctrl+shift+t",
-        "when": "activeCustomEditorId == 'markdownLive.editor'"
+        "when": "activeCustomEditorId == 'vellum.editor' && !sideBarFocus && !auxiliaryBarFocus && !panelFocus && !terminalFocus"
       }
     ],
     "configuration": [
       {
         "type": "object",
-        "title": "Markdown Live: General",
+        "title": "Vellum: General",
         "properties": {
-          "markdownLive.language": {
+          "vellum.language": {
             "type": "string",
             "enum": [
               "en",
               "vi"
             ],
             "default": "en",
-            "description": "UI language for the Markdown Live Editor (en/vi)"
+            "description": "UI language for the Vellum editor (en/vi)"
           },
-          "markdownLive.tableDisplayMode": {
+          "vellum.tableDisplayMode": {
             "type": "string",
             "enum": [
               "scroll",
@@ -432,12 +455,12 @@
             "default": "scroll",
             "description": "Table display mode: 'scroll' (horizontal scroll for wide tables) or 'wrap' (word wrap to fit screen)."
           },
-          "markdownLive.updateLinksOnRename": {
+          "vellum.updateLinksOnRename": {
             "type": "boolean",
             "default": true,
             "description": "When a note or folder is renamed or moved, update the wikilinks and Markdown links that point to it."
           },
-          "markdownLive.aiTarget": {
+          "vellum.aiTarget": {
             "type": "string",
             "enum": [
               "auto",
@@ -456,7 +479,7 @@
             ],
             "description": "Where \"Send Selection to AI Assistant\" sends the selection."
           },
-          "markdownLive.claudeDelivery": {
+          "vellum.claudeDelivery": {
             "type": "string",
             "enum": [
               "selection",
@@ -475,9 +498,9 @@
       },
       {
         "type": "object",
-        "title": "Markdown Live: Note Graph",
+        "title": "Vellum: Note Graph",
         "properties": {
-          "markdownLive.graph.depth": {
+          "vellum.graph.depth": {
             "type": "integer",
             "minimum": 1,
             "maximum": 3,
@@ -488,9 +511,9 @@
       },
       {
         "type": "object",
-        "title": "Markdown Live: Editor & UI",
+        "title": "Vellum: Editor & UI",
         "properties": {
-          "markdownLive.fontFamily": {
+          "vellum.fontFamily": {
             "type": "string",
             "enum": [
               "sans-serif",
@@ -499,7 +522,7 @@
             "default": "sans-serif",
             "description": "Font family used in the editor (default sans-serif or serif for a Substack-like feel)"
           },
-          "markdownLive.enableSlashCommand": {
+          "vellum.enableSlashCommand": {
             "type": "boolean",
             "default": true,
             "description": "Enable or disable the '/' slash command menu in the editor."
@@ -508,19 +531,19 @@
       },
       {
         "type": "object",
-        "title": "Markdown Live: Workspace & Notes",
+        "title": "Vellum: Workspace & Notes",
         "properties": {
-          "markdownLive.defaultNoteDirectory": {
+          "vellum.defaultNoteDirectory": {
             "type": "string",
             "default": "",
             "description": "Default directory to create new notes (relative to workspace root). Leave empty to create at the root."
           },
-          "markdownLive.sidebarScanDirectory": {
+          "vellum.sidebarScanDirectory": {
             "type": "string",
             "default": "",
             "description": "Directory for the Sidebar to scan and display Markdown files (e.g., 'notes'). Leave empty to scan the entire workspace."
           },
-          "markdownLive.templateFolder": {
+          "vellum.templateFolder": {
             "type": "string",
             "default": "",
             "description": "Relative path from the workspace root to your templates folder (e.g., 'templates' or '.vscode/templates'). Leave empty to disable."
@@ -529,14 +552,14 @@
       },
       {
         "type": "object",
-        "title": "Markdown Live: Images",
+        "title": "Vellum: Images",
         "properties": {
-          "markdownLive.imageDirectory": {
+          "vellum.imageDirectory": {
             "type": "string",
             "default": "assets/images",
             "description": "Directory to store images when pasted (e.g., assets/images)"
           },
-          "markdownLive.imagePublicPath": {
+          "vellum.imagePublicPath": {
             "type": "string",
             "default": "",
             "description": "Prefix applied to absolute image paths (starting with '/') in your Markdown. Example: if your image is `![Alt](/images/foo.png)` but the actual file is at `public/images/foo.png`, set this to `public`. Leave empty to resolve directly from the workspace root."
@@ -545,29 +568,29 @@
       },
       {
         "type": "object",
-        "title": "Markdown Live: Printing & Export",
+        "title": "Vellum: Printing & Export",
         "properties": {
-          "markdownLive.printHeaderFormat": {
+          "vellum.printHeaderFormat": {
             "type": "string",
             "default": "{title}",
             "description": "Format for the printed header. Supports YAML variables like {title} or {author}."
           },
-          "markdownLive.printFooterFormat": {
+          "vellum.printFooterFormat": {
             "type": "string",
             "default": "{signature}",
             "description": "Format for the printed footer. Supports YAML variables like {signature} or {website}."
           },
-          "markdownLive.printPageNumberFormat": {
+          "vellum.printPageNumberFormat": {
             "type": "string",
             "default": "{page}",
             "description": "Format for page numbering when printing. Use {page} for current page. Leave empty to disable."
           },
-          "markdownLive.printFontFamily": {
+          "vellum.printFontFamily": {
             "type": "string",
             "default": "",
             "description": "Custom font family to use when printing/exporting to PDF (e.g. 'Times New Roman, serif'). Leave empty to use the editor's default font."
           },
-          "markdownLive.printAutoTOC": {
+          "vellum.printAutoTOC": {
             "type": "boolean",
             "default": false,
             "description": "Automatically insert a Table of Contents at the beginning of the printed document."
@@ -577,7 +600,7 @@
     ],
     "viewsWelcome": [
       {
-        "view": "markdownLive.backlinks",
+        "view": "vellum.backlinks",
         "contents": "Open a Markdown note to see what links to it."
       }
     ]

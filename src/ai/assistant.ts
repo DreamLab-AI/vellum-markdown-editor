@@ -105,7 +105,7 @@ export async function sendToAssistant(
   document: vscode.TextDocument,
   info: SelectionInfo,
 ): Promise<void> {
-  const config = vscode.workspace.getConfiguration('markdownLive');
+  const config = vscode.workspace.getConfiguration('vellum');
   const commands = await vscode.commands.getCommands(true);
   const target = chooseTarget(config.get<string>('aiTarget'), {
     claude: hasClaude(),

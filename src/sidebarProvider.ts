@@ -4,7 +4,7 @@ import { NoteManager } from './noteManager';
 import { BookmarkManager, Bookmark } from './bookmarkManager';
 
 export class SidebarProvider implements vscode.WebviewViewProvider {
-  public static readonly viewType = 'markdownLive.fileBrowser';
+  public static readonly viewType = 'vellum.fileBrowser';
   private _view?: vscode.WebviewView;
 
   constructor(private readonly _extensionUri: vscode.Uri) {}
@@ -40,7 +40,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
           const uri = vscode.Uri.parse(data.value);
           // The list only ever offers Markdown files of this workspace.
           if (!/\.md$/i.test(uri.path) || !vscode.workspace.getWorkspaceFolder(uri)) break;
-          await vscode.commands.executeCommand('vscode.openWith', uri, 'markdownLive.editor');
+          await vscode.commands.executeCommand('vscode.openWith', uri, 'vellum.editor');
           break;
         }
       }
@@ -58,7 +58,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
   private async _updateContent() {
     if (!this._view) return;
 
-    const config = vscode.workspace.getConfiguration('markdownLive');
+    const config = vscode.workspace.getConfiguration('vellum');
     const scanDir = config.get<string>('sidebarScanDirectory', '');
 
     let files: vscode.Uri[];
@@ -107,7 +107,7 @@ export class SidebarProvider implements vscode.WebviewViewProvider {
           const imgMatch = content.match(/!\[.*?\]\((.+?)\)/);
           if (imgMatch) {
             const imgPath = imgMatch[1];
-            const config = vscode.workspace.getConfiguration('markdownLive');
+            const config = vscode.workspace.getConfiguration('vellum');
             const imagePublicPath = config.get<string>('imagePublicPath', '');
 
             let imgUri: vscode.Uri | undefined;
