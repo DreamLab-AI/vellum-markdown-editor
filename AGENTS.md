@@ -110,8 +110,9 @@ npm run package           # verify pins, bundle webview and extension into dist/
 npx @vscode/vsce package  # .vsix
 ```
 
-CI (`.github/workflows/ci.yml`) runs `test:unit`, `package` and `vsce package` on Node 22. It
-does not run lint or `tsc`.
+CI (`.github/workflows/ci.yml`) runs `lint`, `test:unit`, `package` and `vsce package` on Node
+22. Lint fails on Prettier errors, so run `npm run lint -- --fix` before pushing. It does not run
+`tsc`.
 
 ## Rules that keep it working
 

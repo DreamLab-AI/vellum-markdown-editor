@@ -17,9 +17,7 @@ export function activate(context: vscode.ExtensionContext) {
   VellumEditorProvider.linkIndex = linkIndex;
   context.subscriptions.push(
     linkIndex.onDidChange(() => VellumEditorProvider.postLinkState()),
-    vscode.commands.registerCommand('vellum.copyLinkContext', () =>
-      copyLinkContext(linkIndex),
-    ),
+    vscode.commands.registerCommand('vellum.copyLinkContext', () => copyLinkContext(linkIndex)),
     // The note graph loads nothing until this command runs.
     vscode.commands.registerCommand('vellum.showGraph', () =>
       GraphPanel.show(context.extensionUri, linkIndex),

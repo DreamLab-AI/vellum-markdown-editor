@@ -88,10 +88,7 @@ export function registerLinks(context: vscode.ExtensionContext): LinkIndex {
     backlinks,
     view,
     vscode.window.tabGroups.onDidChangeTabs(track),
-    vscode.commands.registerCommand(
-      'vellum.openNote',
-      (uri?: vscode.Uri) => uri && openNote(uri),
-    ),
+    vscode.commands.registerCommand('vellum.openNote', (uri?: vscode.Uri) => uri && openNote(uri)),
     vscode.commands.registerCommand('vellum.refreshBacklinks', () => backlinks.refresh()),
     vscode.commands.registerCommand('vellum.linkMention', (node: unknown) =>
       linkMention(index, node, target),
@@ -108,9 +105,7 @@ export function registerLinks(context: vscode.ExtensionContext): LinkIndex {
     // Keep links working when a note or folder is renamed or moved. The edit
     // is handed to VS Code to apply with the rename, so one undo reverts both.
     vscode.workspace.onWillRenameFiles((e) => {
-      if (
-        !vscode.workspace.getConfiguration('vellum').get<boolean>('updateLinksOnRename', true)
-      )
+      if (!vscode.workspace.getConfiguration('vellum').get<boolean>('updateLinksOnRename', true))
         return;
       e.waitUntil(
         index.whenReady().then(() => index.renameEdit(e.files) ?? new vscode.WorkspaceEdit()),

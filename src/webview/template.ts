@@ -27,9 +27,7 @@ export function getHtmlForWebview(
   const docDir = vscode.Uri.joinPath(document.uri, '..');
   const baseUri = webview.asWebviewUri(docDir).toString() + '/';
 
-  const configLang = vscode.workspace
-    .getConfiguration('vellum')
-    .get<string>('language', 'en');
+  const configLang = vscode.workspace.getConfiguration('vellum').get<string>('language', 'en');
   const propertiesLabel = configLang === 'vi' ? 'Thuộc tính của ghi chú' : 'Properties';
 
   const workspaceFolders = vscode.workspace.workspaceFolders;
