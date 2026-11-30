@@ -136,6 +136,9 @@ Vellum links notes the way Obsidian does, and stores them as plain `[[wikilinks]
   finishes.
   A Markdown link that wraps an image (`[![alt](img.png)](Note.md)`) counts as a link to the
   note.
+  Creating a note from a `[[link]]` is refused when the name cannot be a file on Windows:
+  a reserved name such as `Nul` or `Com1`, or a folder ending in a dot or a space. The
+  refusal shown in the editor was not checked by hand.
 - **Rename safely.** Rename or move a note or a folder in the Explorer and every link to it is
   rewritten in the same step, so one undo reverts both. Headings and shown text are kept; links
   that still resolve are left alone. Turn this off with `vellum.updateLinksOnRename`.
