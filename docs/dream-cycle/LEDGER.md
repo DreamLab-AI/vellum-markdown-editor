@@ -18,3 +18,4 @@
 | 2026-11-29 | notes-workspace | notes-workspace source not inlined; CHANGELOG/README exhausted source budget | NONE | NONE | yes | INCONCLUSIVE |  | 75bbb3f1af2e |  |  |  |
 | 2026-11-30 | link-graph | [[Nul]]/[[Com1]]/dot-space names: safeNoteName now returns null, not a path | NONE | https://github.com/DreamLab-AI/vellum-markdown-editor/pull/13 | yes | ACCEPT |  | 9cc140416645 |  |  |  |
 | 2026-12-01 | webview-editor | webview/main.ts exceeds source budget; scans need it in line-range slices | NONE | NONE | yes | INCONCLUSIVE |  | 82e21fa7ef79 |  |  |  |
+| 2026-12-02 | security-boundary | webview openLink: non-string fields threw TypeError; now type-guarded | NONE | https://github.com/DreamLab-AI/vellum-markdown-editor/pull/14 | yes | ACCEPT |  | 1ea1d737dca8 |  |  |  |
