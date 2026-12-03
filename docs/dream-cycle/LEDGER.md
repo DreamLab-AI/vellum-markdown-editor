@@ -16,3 +16,6 @@
 | 2026-11-27 | security-boundary | Diff fallback: escape lang strings, check msg shape; no live injection existed | NONE | https://github.com/DreamLab-AI/vellum-markdown-editor/pull/11 | yes | ACCEPT |  | df8ed732357c |  |  |  |
 | 2026-11-28 | ai-delivery | openLink: a bare % in a target threw before any branch; raw target now used | NONE | https://github.com/DreamLab-AI/vellum-markdown-editor/pull/12 | yes | ACCEPT |  | 94ce89192ec3 |  |  |  |
 | 2026-11-29 | notes-workspace | notes-workspace source not inlined; CHANGELOG/README exhausted source budget | NONE | NONE | yes | INCONCLUSIVE |  | 75bbb3f1af2e |  |  |  |
+| 2026-11-30 | link-graph | [[Nul]]/[[Com1]]/dot-space names: safeNoteName now returns null, not a path | NONE | https://github.com/DreamLab-AI/vellum-markdown-editor/pull/13 | yes | ACCEPT |  | 9cc140416645 |  |  |  |
+| 2026-12-01 | webview-editor | webview/main.ts exceeds source budget; scans need it in line-range slices | NONE | NONE | yes | INCONCLUSIVE |  | 82e21fa7ef79 |  |  |  |
+| 2026-12-02 | security-boundary | webview openLink: non-string fields threw TypeError; now type-guarded | NONE | https://github.com/DreamLab-AI/vellum-markdown-editor/pull/14 | yes | ACCEPT |  | 1ea1d737dca8 |  |  |  |

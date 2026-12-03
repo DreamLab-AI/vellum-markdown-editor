@@ -26,6 +26,14 @@ const relative = (uri: vscode.Uri) =>
 const line = (v: unknown) =>
   typeof v === 'number' && Number.isInteger(v) && v > 0 && v < 10_000_000 ? v : undefined;
 const short = (v: unknown) => (typeof v === 'string' ? v.slice(0, 400) : '');
+/**
+ * A stored link path as a reference path: an absolute path (a POSIX root or
+ * a Windows drive) becomes workspace-relative; a relative one passes through.
+ */
+const refPath = (p: string) =>
+  p.startsWith('/') || /^[A-Za-z]:[\\/]/.test(p)
+    ? relative(vscode.Uri.file(p))
+    : p.replace(/\\/g, '/');
 
 /** Validate a selection message from the webview. */
 export function selectionFromMessage(e: Record<string, unknown>): SelectionInfo {
@@ -192,7 +200,7 @@ export async function copyLinkContext(index: LinkIndex): Promise<void> {
   await index.whenReady();
   const backlinks = index
     .backlinks(note)
-    .map((b) => ({ path: b.sourcePath, line: b.link.line + 1 }));
+    .map((b) => ({ path: refPath(b.sourcePath), line: b.link.line + 1 }));
   const outgoing = index.outgoing(note).flatMap((o) => (o.target ? [relative(o.target)] : []));
   const text = buildLinkContext({
     note: relative(note),
