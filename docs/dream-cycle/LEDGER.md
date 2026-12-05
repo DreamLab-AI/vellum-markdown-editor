@@ -21,3 +21,4 @@
 | 2026-12-02 | security-boundary | webview openLink: non-string fields threw TypeError; now type-guarded | NONE | https://github.com/DreamLab-AI/vellum-markdown-editor/pull/14 | yes | ACCEPT |  | 1ea1d737dca8 |  |  |  |
 | 2026-12-03 | ai-delivery | copyLinkContext: backlink paths made workspace-relative, like note/outgoing | NONE | https://github.com/DreamLab-AI/vellum-markdown-editor/pull/15 | yes | ACCEPT |  | f2968161fafc |  |  |  |
 | 2026-12-04 | notes-workspace | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | 4f921c984442 |  |  |  |
+| 2026-12-05 | link-graph | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | db273e10fa4d |  |  |  |
