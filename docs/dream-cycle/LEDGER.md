@@ -22,3 +22,4 @@
 | 2026-12-03 | ai-delivery | copyLinkContext: backlink paths made workspace-relative, like note/outgoing | NONE | https://github.com/DreamLab-AI/vellum-markdown-editor/pull/15 | yes | ACCEPT |  | f2968161fafc |  |  |  |
 | 2026-12-04 | notes-workspace | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | 4f921c984442 |  |  |  |
 | 2026-12-05 | link-graph | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | db273e10fa4d |  |  |  |
+| 2026-12-06 | webview-editor | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | fa78e594a6be |  |  |  |
