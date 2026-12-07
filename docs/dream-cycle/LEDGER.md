@@ -23,3 +23,4 @@
 | 2026-12-04 | notes-workspace | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | 4f921c984442 |  |  |  |
 | 2026-12-05 | link-graph | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | db273e10fa4d |  |  |  |
 | 2026-12-06 | webview-editor | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | fa78e594a6be |  |  |  |
+| 2026-12-07 | security-boundary | no acceptance claimed (model verdict INCONCLUSIVE) | NONE | NONE | yes | INCONCLUSIVE |  | d495e3445346 |  |  |  |
