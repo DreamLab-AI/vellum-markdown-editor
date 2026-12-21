@@ -229,7 +229,16 @@ export function safeNoteName(target: string): string | null {
   // created it says it is.
   const reserved = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i;
   // eslint-disable-next-line no-control-regex -- control characters are exactly what a path segment must not contain
-  if (segs.some((s) => /[<>:"|?*\u0000-\u001f]/.test(s) || /^\.+$/.test(s) || s.length > 120 || reserved.test(s) || /[ .]$/.test(s)))
+  if (
+    segs.some(
+      (s) =>
+        /[<>:"|?*\u0000-\u001f]/.test(s) ||
+        /^\.+$/.test(s) ||
+        s.length > 120 ||
+        reserved.test(s) ||
+        /[ .]$/.test(s),
+    )
+  )
     return null;
   return `${segs.join('/')}.md`;
 }
