@@ -225,20 +225,19 @@ export function safeNoteName(target: string): string | null {
   const segs = path.split('/');
   // A name Windows cannot hold: a reserved device name (Nul, Com1) keeps its
   // reservation whatever extension follows, and Win32 strips a trailing dot or
-  // space from every segment, so the note would not sit where the link that
-  // created it says it is.
+  // space from a folder, so the note would not sit where the link that created
+  // it says it is. The last segment gains .md, so its own trailing dot is safe.
   const reserved = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/i;
   // eslint-disable-next-line no-control-regex -- control characters are exactly what a path segment must not contain
-  if (
-    segs.some(
-      (s) =>
-        /[<>:"|?*\u0000-\u001f]/.test(s) ||
-        /^\.+$/.test(s) ||
-        s.length > 120 ||
-        reserved.test(s) ||
-        /[ .]$/.test(s),
-    )
-  )
-    return null;
+  const illegal = /[<>:"|?*\u0000-\u001f]/;
+  const unusable = segs.some(
+    (s, i) =>
+      illegal.test(s) ||
+      /^\.+$/.test(s) ||
+      s.length > 120 ||
+      reserved.test(s) ||
+      (i < segs.length - 1 && /[ .]$/.test(s)),
+  );
+  if (unusable) return null;
   return `${segs.join('/')}.md`;
 }
