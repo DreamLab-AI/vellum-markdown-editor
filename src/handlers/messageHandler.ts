@@ -41,7 +41,15 @@ export async function handleWebviewMessage(
     case 'openLink': {
       let uriToOpen: vscode.Uri | undefined;
 
-      if (e.resolvedValue && e.resolvedValue.includes('vscode-resource.vscode-cdn.net')) {
+      // The webview is only semi-trusted, and the try/catch below starts at
+      // `new URL`: a truthy non-string `resolvedValue` (a number or object)
+      // threw a TypeError from `.includes` before reaching that guard, and a
+      // non-string `value` was coerced into a bogus path. Both link fields
+      // are now checked to be strings so a malformed message is ignored.
+      if (
+        typeof e.resolvedValue === 'string' &&
+        e.resolvedValue.includes('vscode-resource.vscode-cdn.net')
+      ) {
         try {
           const url = new URL(e.resolvedValue);
           let fsPath = decodeURIComponent(url.pathname);
@@ -52,7 +60,7 @@ export async function handleWebviewMessage(
         } catch {
           // Not a decodable path: uriToOpen stays unset and nothing is opened.
         }
-      } else if (e.value) {
+      } else if (typeof e.value === 'string' && e.value) {
         let href = e.value;
         try {
           href = decodeURIComponent(e.value);
